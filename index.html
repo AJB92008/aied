@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Skills Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <span class="brand-mark" aria-hidden="true">🤖</span>
+    <div class="brand-text">
+      <h1>AI Skills Academy</h1>
+      <p class="subtitle">Learn how AI assistants and the computers they run on actually work</p>
+    </div>
+  </header>
+
+  <main class="card" id="app-card">
+
+    <section id="home-screen" class="screen">
+      <h2>Welcome!</h2>
+      <p class="screen-copy">
+        This is a short, hands-on course split into three skill trees, Software,
+        Hardware, and AI Tools. Each lesson teaches you an idea, then quizzes
+        you on it. Get more right and the questions get harder. Miss one and
+        you'll see a bonus question reviewing that idea before you finish.
+      </p>
+      <button id="home-continue-btn" class="primary-btn">Continue</button>
+    </section>
+
+    <section id="tree-select-screen" class="screen" hidden>
+      <h2>Choose a Skill Tree</h2>
+      <div id="tree-list" class="tree-list"></div>
+    </section>
+
+    <section id="map-screen" class="screen" hidden>
+      <div class="lesson-screen-head">
+        <button id="map-back-btn" class="exit-btn" aria-label="Back to skill trees">✕</button>
+        <span id="map-heading" class="lesson-heading"></span>
+      </div>
+      <div id="lesson-path" class="lesson-path"></div>
+    </section>
+
+    <section id="lesson-intro-screen" class="screen" hidden>
+      <div class="lesson-screen-head">
+        <button id="intro-back-btn" class="exit-btn" aria-label="Back to path">✕</button>
+        <span id="intro-heading" class="lesson-heading"></span>
+      </div>
+      <div id="intro-paragraphs" class="intro-paragraphs"></div>
+      <button id="intro-start-btn" class="primary-btn">Start Quiz</button>
+    </section>
+
+    <section id="lesson-screen" class="screen" hidden>
+      <div class="lesson-screen-head">
+        <button id="exit-btn" class="exit-btn" aria-label="Exit lesson">✕</button>
+        <span id="lesson-heading" class="lesson-heading"></span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <p id="progress-text" class="progress-text"></p>
+      <p id="bonus-banner" class="bonus-banner" hidden>🔁 Bonus round. Let's review.</p>
+
+      <section id="quiz-section">
+        <h3 id="quiz-question"></h3>
+        <div id="quiz-choices" class="choices"></div>
+        <p id="feedback" class="feedback"></p>
+        <p id="explanation" class="explanation"></p>
+      </section>
+
+      <nav class="controls">
+        <span></span>
+        <button id="next-btn" disabled>Next →</button>
+      </nav>
+    </section>
+
+    <section id="complete-screen" class="screen" hidden>
+      <h2 id="complete-title"></h2>
+      <p id="complete-summary" class="screen-copy"></p>
+      <button id="complete-continue-btn" class="primary-btn">Continue</button>
+      <button id="complete-terminal-btn" class="secondary-btn" hidden>⌨️ Practice in Terminal</button>
+    </section>
+
+    <section id="terminal-screen" class="screen" hidden>
+      <div class="lesson-screen-head">
+        <button id="terminal-back-btn" class="exit-btn" aria-label="Back to skill trees">✕</button>
+        <span class="lesson-heading">Practice Terminal</span>
+      </div>
+
+      <div id="terminal-home">
+        <div class="terminal-stats-row">
+          <div class="terminal-xp-badge">⭐ <span id="terminal-xp-display">0</span> XP</div>
+        </div>
+
+        <div id="terminal-achievements" class="terminal-achievements"></div>
+
+        <button id="terminal-freeplay-btn" class="secondary-btn">🎮 Free Play (no objectives)</button>
+
+        <h3 class="terminal-subheading">Guided Challenges</h3>
+        <div id="terminal-set-list" class="tree-list"></div>
+      </div>
+
+      <div id="terminal-active" hidden>
+        <button id="terminal-active-back-btn" class="exit-btn terminal-active-back">← Back to Practice Terminal</button>
+
+        <div id="terminal-challenge-panel" class="terminal-challenge-panel" hidden>
+          <p id="terminal-challenge-progress" class="terminal-challenge-progress"></p>
+          <h3 id="terminal-challenge-title"></h3>
+          <p id="terminal-challenge-instructions"></p>
+          <button id="terminal-hint-btn" class="hint-btn">💡 Show hint</button>
+          <p id="terminal-hint-text" class="terminal-hint-text" hidden></p>
+        </div>
+
+        <p id="terminal-freeplay-banner" class="bonus-banner" hidden>🎮 Free Play. Explore however you like, nothing is graded.</p>
+
+        <div class="terminal-window">
+          <div class="terminal-window-bar">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-window-title">guest@aied (zsh)</span>
+          </div>
+          <div id="terminal-output" class="terminal-output"></div>
+          <div class="terminal-input-line">
+            <span id="terminal-prompt" class="terminal-prompt"></span>
+            <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          </div>
+        </div>
+
+        <button id="terminal-reset-btn" class="secondary-btn terminal-reset-btn">↺ Reset terminal</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
